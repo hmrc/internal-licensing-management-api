@@ -18,7 +18,7 @@ package uk.gov.hmrc.internallicensingmanagementapi.connectors
 
 import java.time.format.DateTimeFormatter
 import java.time.{Clock, ZoneOffset}
-import javax.inject._
+import javax.inject.*
 import scala.concurrent.{ExecutionContext, Future}
 
 import com.fasterxml.jackson.core.JacksonException
@@ -27,15 +27,16 @@ import play.api.Logger
 import play.api.http.HeaderNames
 import play.api.http.Status.INTERNAL_SERVER_ERROR
 import play.api.libs.json.{JsSuccess, Json}
+import play.api.libs.ws.JsonBodyWritables
 import uk.gov.hmrc.apiplatform.modules.common.services.ClockNow
-import uk.gov.hmrc.http.HttpReads.Implicits._
+import uk.gov.hmrc.http.HttpReads.Implicits.*
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse, StringContextOps}
 
 import uk.gov.hmrc.internallicensingmanagementapi.models.{ILMSRequest, ILMSResponse}
 
 @Singleton
-class ILMSConnector @Inject() (http: HttpClientV2, config: ILMSConfig, val clock: Clock)(implicit ec: ExecutionContext) extends ClockNow {
+class ILMSConnector @Inject() (http: HttpClientV2, config: ILMSConfig, val clock: Clock)(implicit ec: ExecutionContext) extends JsonBodyWritables with ClockNow {
   val logger            = Logger("application")
   val httpDateFormatter = DateTimeFormatter.ofPattern("EEE, dd MMM yyyy HH:mm:ss 'GMT'")
 
@@ -48,7 +49,7 @@ class ILMSConnector @Inject() (http: HttpClientV2, config: ILMSConfig, val clock
         HeaderNames.X_FORWARDED_HOST -> "MDTP",
         HeaderNames.ACCEPT           -> "application/json"
       )
-      .setHeader(hc.headers(Seq("x-client-id", "x-correlation-id")): _*)
+      .setHeader(hc.headers(Seq("x-client-id", "x-correlation-id"))*)
       .withBody(Json.toJson(request))
       .execute[HttpResponse]
       .map(resp =>

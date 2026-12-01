@@ -27,7 +27,7 @@ import play.api.{Application, Configuration, Mode}
 import uk.gov.hmrc.apiplatform.modules.common.domain.models.ClientId
 import uk.gov.hmrc.http.{HeaderCarrier, UpstreamErrorResponse}
 
-import uk.gov.hmrc.internallicensingmanagementapi.models._
+import uk.gov.hmrc.internallicensingmanagementapi.models.*
 
 class PPNSConnectorIntegrationSpec extends BaseConnectorIntegrationSpec with GuiceOneAppPerSuite with TestData {
 

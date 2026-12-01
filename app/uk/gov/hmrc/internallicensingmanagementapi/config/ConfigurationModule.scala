@@ -26,14 +26,14 @@ import uk.gov.hmrc.internallicensingmanagementapi.connectors.{ILMSConfig, PPNSCo
 
 class ConfigurationModule extends Module {
 
-  override def bindings(environment: Environment, configuration: Configuration): collection.Seq[Binding[_]] = Seq(
+  override def bindings(environment: Environment, configuration: Configuration): collection.Seq[Binding[?]] = Seq(
     bind[ILMSConfig].toProvider[ILMSConfigProvider],
     bind[PPNSConfig].toProvider[PPNSConfigProvider]
   )
 }
 
 @Singleton
-class ILMSConfigProvider @Inject() (val runModeConfiguration: Configuration, environment: Environment, servicesConfig: ServicesConfig)
+class ILMSConfigProvider @Inject() (servicesConfig: ServicesConfig)
     extends Provider[ILMSConfig] {
 
   override def get(): ILMSConfig = {
@@ -44,7 +44,7 @@ class ILMSConfigProvider @Inject() (val runModeConfiguration: Configuration, env
 }
 
 @Singleton
-class PPNSConfigProvider @Inject() (val runModeConfiguration: Configuration, environment: Environment, servicesConfig: ServicesConfig)
+class PPNSConfigProvider @Inject() (servicesConfig: ServicesConfig)
     extends Provider[PPNSConfig] {
 
   override def get(): PPNSConfig = {

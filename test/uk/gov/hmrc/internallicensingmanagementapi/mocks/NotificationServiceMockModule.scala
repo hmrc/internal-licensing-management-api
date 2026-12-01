@@ -33,12 +33,12 @@ trait NotificationServiceMockModule extends MockitoSugar with ArgumentMatchersSu
   object NotifyUsage {
 
     def succeeds() = {
-      when(mockNotificationService.notifyUsage(*[ClientId], *)(*))
+      when(mockNotificationService.notifyUsage(*[ClientId], *)(using *))
         .thenReturn(Future.successful(Right(CreateNotificationResponse(NotificationId.apply(UUID.randomUUID())))))
     }
 
     def boxNotFound() = {
-      when(mockNotificationService.notifyUsage(*[ClientId], *)(*))
+      when(mockNotificationService.notifyUsage(*[ClientId], *)(using *))
         .thenReturn(Future.successful(Left(BoxNotFound())))
     }
 
