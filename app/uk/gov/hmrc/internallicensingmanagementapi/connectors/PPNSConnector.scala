@@ -16,19 +16,20 @@
 
 package uk.gov.hmrc.internallicensingmanagementapi.connectors
 
-import javax.inject._
+import javax.inject.*
 import scala.concurrent.{ExecutionContext, Future}
 
 import play.api.libs.json.JsValue
+import play.api.libs.ws.JsonBodyWritables
 import uk.gov.hmrc.apiplatform.modules.common.domain.models.ClientId
-import uk.gov.hmrc.http.HttpReads.Implicits._
+import uk.gov.hmrc.http.HttpReads.Implicits.*
 import uk.gov.hmrc.http.client.HttpClientV2
-import uk.gov.hmrc.http.{HeaderCarrier, _}
+import uk.gov.hmrc.http.{HeaderCarrier, *}
 
-import uk.gov.hmrc.internallicensingmanagementapi.models._
+import uk.gov.hmrc.internallicensingmanagementapi.models.*
 
 @Singleton
-class PPNSConnector @Inject() (http: HttpClientV2, config: PPNSConfig)(implicit ec: ExecutionContext) {
+class PPNSConnector @Inject() (http: HttpClientV2, config: PPNSConfig)(implicit ec: ExecutionContext) extends JsonBodyWritables {
   val boxName = "customs/licence##1.0##callbackUrl"
 
   def getBoxId(clientId: ClientId)(implicit hc: HeaderCarrier): Future[Option[Box]] =
